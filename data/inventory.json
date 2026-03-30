@@ -1,0 +1,46 @@
+{
+  "agents": [
+    { "name": "architect", "purpose": "매칭 실패 시 신규 컴포넌트 설계·생성", "deps": ["agent-creator", "skill-creator"] },
+    { "name": "agent-creator", "purpose": "agent 정의 초안 작성·수정", "deps": ["agent-evaluator"] },
+    { "name": "agent-evaluator", "purpose": "A1~A7 품질 판정", "deps": [] },
+    { "name": "claudemd-creator", "purpose": "CLAUDE.md 생성·수정", "deps": ["claudemd-evaluator"] },
+    { "name": "claudemd-evaluator", "purpose": "C1~C5 품질 판정", "deps": [] },
+    { "name": "harness-creator", "purpose": "하네스 전체 구조 생성·수정", "deps": [] },
+    { "name": "harness-evaluator", "purpose": "세션 JSONL 하네스 준수 판정", "deps": [] },
+    { "name": "harness-reviewer", "purpose": "LLM 발산적 리뷰·논리 오류 탐색", "deps": [] },
+    { "name": "skill-evaluator", "purpose": "S1~S5 skill 품질 판정", "deps": [] },
+    { "name": "plan-scoper", "purpose": "작업 → 프로젝트별 실행 계획 분해", "deps": [] },
+    { "name": "plan-spec-evaluator", "purpose": "Plan Spec 범위·품질 판단", "deps": [] },
+    { "name": "plan-spec-refiner", "purpose": "Task Spec JSON → PASS까지 정제", "deps": [] },
+    { "name": "hook-creator", "purpose": "hook 정의 생성·수정", "deps": [] }
+  ],
+  "scripts": [
+    { "name": "routing-gate.mjs", "purpose": "프롬프트 → skill/agent 라우팅", "deps": ["routing-parse.mjs"] },
+    { "name": "routing-parse.mjs", "purpose": "routing.md 파싱", "deps": [] },
+    { "name": "harness-eval.mjs", "purpose": "하네스 전체 평가 실행", "deps": [] },
+    { "name": "harness-loop.mjs", "purpose": "evaluate → fix 반복 루프", "deps": [] },
+    { "name": "project-loop.mjs", "purpose": "project-scope 평가·생성 루프", "deps": [] },
+    { "name": "skill-eval.mjs", "purpose": "S1~S5 skill 평가", "deps": [] },
+    { "name": "agent-eval.mjs", "purpose": "A1~A7 agent 평가", "deps": [] },
+    { "name": "claudemd-eval.mjs", "purpose": "C1~C5 CLAUDE.md 평가", "deps": [] },
+    { "name": "semantic-review.mjs", "purpose": "의미적 품질 리뷰", "deps": [] },
+    { "name": "lifecycle-gate.mjs", "purpose": "라이프사이클 단계 게이트", "deps": [] },
+    { "name": "knowledge-store.mjs", "purpose": "지식 축적·조회", "deps": [] },
+    { "name": "team-gate.mjs", "purpose": "team 기반 spawn 제어", "deps": [] }
+  ],
+  "references": [
+    { "name": "persona-catalog.md", "purpose": "18개 페르소나 정의 (12+6)" },
+    { "name": "skill-eval-criteria.md", "purpose": "S1~S5 평가 기준" },
+    { "name": "agent-eval-criteria.md", "purpose": "A1~A7 평가 기준" },
+    { "name": "harness-eval-criteria.md", "purpose": "하네스 전체 평가 기준" },
+    { "name": "routing-format.md", "purpose": "routing.md 포맷 명세" },
+    { "name": "workspace-context.md", "purpose": "워크스페이스 구조·의존성" },
+    { "name": "lifecycle.md", "purpose": "7단계 라이프사이클 흐름" },
+    { "name": "debate-protocol.md", "purpose": "페르소나 기반 토론 프로토콜" },
+    { "name": "team-composer.md", "purpose": "동적 팀 구성 가이드" }
+  ],
+  "skills": [
+    { "name": "harness-tools", "purpose": "eval/fix/create/cron/install 통합 인터페이스", "deps": ["harness-eval.mjs", "harness-loop.mjs"] },
+    { "name": "harness-review", "purpose": "회귀 테스트 + LLM 발산 리뷰", "deps": [] }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "last_scan": "2026-03-30T00:00:00Z",
+  "harness_infra_commit": null,
+  "version": "1.0.0",
+  "component_count": 36,
+  "layers": {
+    "agents": 13,
+    "scripts": 12,
+    "references": 9,
+    "skills": 2
+  }
+}

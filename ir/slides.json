@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "tag": "Overview",
+    "title": "harness-infra란?",
+    "subtitle": "Claude Code 기반 AI 에이전트 팀의 메타 운영 시스템",
+    "gradient": "from-indigo-600 to-violet-600",
+    "stat": { "value": "4", "label": "레이어" },
+    "body": "에이전트·스킬·스크립트·레퍼런스 4개 레이어가 유기적으로 작동하여 모든 산출물을 자동 평가(PASS/WARN/FAIL)하고 품질 기준 미달 시 자동 수정·재생성한다.",
+    "type": "text"
+  },
+  {
+    "id": 2,
+    "tag": "Scale",
+    "title": "커버리지",
+    "subtitle": "총 36개 컴포넌트가 상호 연동",
+    "gradient": "from-amber-500 to-orange-600",
+    "stat": { "value": "36", "label": "컴포넌트" },
+    "type": "layer-stats"
+  },
+  {
+    "id": 3,
+    "tag": "Flow",
+    "title": "핵심 요청 흐름",
+    "subtitle": "프롬프트 입력부터 결과 반환까지",
+    "gradient": "from-emerald-500 to-teal-600",
+    "stat": { "value": "5", "label": "단계" },
+    "body": [
+      ["💬", "사용자 프롬프트", "Claude Code 입력"],
+      ["🔀", "routing-gate.mjs", "routing.md 키워드 매칭"],
+      ["⚡", "Skill / Agent", "매칭된 컴포넌트 실행"],
+      ["🔍", "Evaluator", "PASS / WARN / FAIL 판정"],
+      ["🔧", "Creator", "FAIL 시 자동 수정·재생성"]
+    ],
+    "type": "steps"
+  },
+  {
+    "id": 4,
+    "tag": "Personas",
+    "title": "18개 페르소나 시스템",
+    "subtitle": "직교성 원칙 — 팀 조합 시 시너지 발생",
+    "gradient": "from-pink-500 to-rose-600",
+    "stat": { "value": "18", "label": "페르소나" },
+    "body": {
+      "core": ["Proposer","Hacker","Researcher","Architect","Critic","Guardian","Pragmatist","Optimizer","Simplifier","Historian","User Advocate","Arbiter"],
+      "extension": ["Counterproposer","Ontologist","Interface Analyst","Stress Tester","Compatibility Checker","Curator"]
+    },
+    "type": "personas"
+  },
+  {
+    "id": 5,
+    "tag": "Architecture",
+    "title": "레이어 구조",
+    "subtitle": "harness-infra → user-scope → project-scope",
+    "gradient": "from-violet-600 to-indigo-700",
+    "stat": { "value": "3", "label": "스코프" },
+    "body": [
+      { "label": "harness-infra/", "desc": "source — 모든 컴포넌트 원본", "indent": 0 },
+      { "label": "~/.claude/", "desc": "user-scope — symlink", "indent": 1 },
+      { "label": ".claude/", "desc": "project-scope — 프로젝트별 확장", "indent": 2 }
+    ],
+    "type": "layers"
+  },
+  {
+    "id": 6,
+    "tag": "Onboarding",
+    "title": "3분 온보딩",
+    "subtitle": "새 프로젝트에 harness를 붙이는 방법",
+    "gradient": "from-teal-500 to-emerald-600",
+    "stat": { "value": "5", "label": "스텝" },
+    "body": [
+      "/harness-tools install — symlink + hooks 설치",
+      "CLAUDE.md 확인 — 라우터 규칙 (≤15줄)",
+      ".claude/routing.md 확인 — 키워드 매핑",
+      "/harness-tools eval — 현재 상태 평가",
+      "작업 시작 — 요청 → routing-gate → 자동 실행"
+    ],
+    "type": "steps-numbered"
+  }
+]

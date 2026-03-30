@@ -1,0 +1,45 @@
+graph TD
+  subgraph Source["harness-infra (source)"]
+    A["Agents<br/>13개"]
+    S["Scripts<br/>12개"]
+    R["References<br/>9개"]
+    SK["Skills<br/>2개"]
+  end
+
+  subgraph UserScope["~/.claude (user-scope)"]
+    US_A["agents/"]
+    US_S["scripts/"]
+    US_R["references/"]
+    US_SK["skills/"]
+  end
+
+  subgraph ProjectScope[".claude (project-scope)"]
+    PS_R["routing.md"]
+    PS_SK["skills/"]
+    PS_A["agents/"]
+  end
+
+  subgraph Request["요청 흐름"]
+    Prompt["사용자 프롬프트"]
+    Gate["routing-gate.mjs"]
+    Component["Skill / Agent"]
+    Eval["Evaluator"]
+    Creator["Creator (on FAIL)"]
+  end
+
+  A -->|symlink| US_A
+  S -->|symlink| US_S
+  R -->|symlink| US_R
+  SK -->|symlink| US_SK
+
+  US_A -->|fallback| PS_A
+  US_SK -->|fallback| PS_SK
+
+  Prompt --> Gate
+  Gate -->|매칭| Component
+  Component --> Eval
+  Eval -->|FAIL| Creator
+  Creator -->|재생성| Eval
+  Eval -->|PASS| Done["완료"]
+
+  PS_R --> Gate

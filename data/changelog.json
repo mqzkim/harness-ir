@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2026-03-30",
+    "layer": "skills",
+    "change": "Infra Intelligence 부서 신설 + infra-viz skill 추가",
+    "commit": null
+  },
+  {
+    "date": "2026-03-30",
+    "layer": "agents",
+    "change": "plan-spec-refiner / plan-spec-evaluator agent 추가",
+    "commit": null
+  },
+  {
+    "date": "2026-03-29",
+    "layer": "skills",
+    "change": "harness-review skill 추가",
+    "commit": null
+  },
+  {
+    "date": "2026-03-28",
+    "layer": "scripts",
+    "change": "team-gate.mjs — 팀 기반 spawn 제어 추가",
+    "commit": null
+  },
+  {
+    "date": "2026-03-27",
+    "layer": "references",
+    "change": "persona-catalog v1.2 — 43 → 18개 통합",
+    "commit": null
+  },
+  {
+    "date": "2026-03-25",
+    "layer": "scripts",
+    "change": "harness-loop.mjs circuit breaker 추가",
+    "commit": null
+  }
+]
